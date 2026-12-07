@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="av-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B" />
+      <stop offset="100%" stop-color="#0B1020" />
+    </linearGradient>
+    <linearGradient id="av-stroke" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="55%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="av-node" x1="20" y1="16" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#av-bg)" stroke="url(#av-stroke)" stroke-width="2.5" />
+  <path d="M18 44L32 16L46 44" stroke="url(#av-stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M23.5 34.5H40.5" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="32" cy="16" r="4.2" fill="#8B5CF6" stroke="#F8FAFC" stroke-width="1.5" />
+  <circle cx="18" cy="44" r="3.8" fill="url(#av-node)" />
+  <circle cx="46" cy="44" r="3.8" fill="#10B981" />
+</svg>

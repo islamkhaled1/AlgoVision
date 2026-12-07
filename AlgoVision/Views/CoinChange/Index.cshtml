@@ -1,0 +1,681 @@
+@model CoinChangePageViewModel
+@{
+    ViewData["Title"] = "Coin Change Visualizer";
+}
+
+<!-- ======================================================================
+     Hero Section
+     ====================================================================== -->
+<section class="av-hero" aria-labelledby="hero-heading">
+    <div class="av-container av-hero-grid">
+        <div>
+            <div class="av-hero-eyebrow">
+                <span class="av-live-dot" aria-hidden="true"></span>
+                <span>Dynamic Programming · Coin Change Engine</span>
+            </div>
+
+            <h1 id="hero-heading" class="av-hero-title">
+                Understand Algorithms. <span class="av-hero-title-accent">Visualize Every Step.</span>
+            </h1>
+
+            <p class="av-hero-desc">
+                Explore the power of Dynamic Programming through interactive algorithm visualization.
+            </p>
+
+            <div class="av-hero-actions">
+                <button type="button" id="launchVisualizerBtn" class="av-btn av-btn-primary">
+                    <i data-lucide="play-circle" aria-hidden="true"></i>
+                    <span>Launch Visualizer</span>
+                </button>
+                <a href="#algorithm-guide" class="av-btn av-btn-secondary">
+                    <i data-lucide="book-open" aria-hidden="true"></i>
+                    <span>How DP Works</span>
+                </a>
+            </div>
+
+            <div class="av-hero-metrics" aria-label="Algorithm highlights">
+                <div class="av-hero-metric">
+                    <i data-lucide="cpu" aria-hidden="true"></i>
+                    <span>Server-Verified <strong>Bottom-Up DP</strong></span>
+                </div>
+                <div class="av-hero-metric">
+                    <i data-lucide="layers" aria-hidden="true"></i>
+                    <span>Time <strong class="font-mono">O(n × A)</strong> · Space <strong class="font-mono">O(A)</strong></span>
+                </div>
+                <div class="av-hero-metric">
+                    <i data-lucide="sliders" aria-hidden="true"></i>
+                    <span>Up to <strong>@Model.MaxAmount</strong> target &amp; <strong>@Model.MaxDenominations</strong> coins</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="av-hero-preview" aria-label="Dynamic Programming recurrence preview">
+            <div class="av-preview-topbar">
+                <div class="av-preview-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="av-preview-label">recurrence-engine · bottom-up</span>
+            </div>
+
+            <div class="av-preview-formula-box">
+                <div class="av-preview-formula-title">Optimal Substructure Transition</div>
+                <div class="av-preview-formula-code">
+                    <span class="tok-fn">dp</span>[x] <span class="tok-op">=</span> <span class="tok-fn">min</span>(<span class="tok-fn">dp</span>[x], <span class="tok-fn">dp</span>[x <span class="tok-op">−</span> c] <span class="tok-op">+</span> <span class="tok-num">1</span>)
+                </div>
+            </div>
+
+            <div class="av-preview-mini-strip" aria-hidden="true">
+                <div class="av-mini-cell is-base">
+                    <span class="av-mini-cell-idx">dp[0]</span>
+                    <span class="av-mini-cell-val">0</span>
+                </div>
+                <div class="av-mini-cell">
+                    <span class="av-mini-cell-idx">dp[1]</span>
+                    <span class="av-mini-cell-val">1</span>
+                </div>
+                <div class="av-mini-cell">
+                    <span class="av-mini-cell-idx">dp[5]</span>
+                    <span class="av-mini-cell-val">1</span>
+                </div>
+                <div class="av-mini-cell is-pred">
+                    <span class="av-mini-cell-idx">dp[10]</span>
+                    <span class="av-mini-cell-val">2</span>
+                </div>
+                <div class="av-mini-cell is-target">
+                    <span class="av-mini-cell-idx">dp[11]</span>
+                    <span class="av-mini-cell-val">3</span>
+                </div>
+            </div>
+
+            <div class="av-preview-footer">
+                <span>Coins <code class="font-mono">[1, 2, 5]</code> → <strong class="font-mono">5 + 5 + 1</strong></span>
+                <span class="av-preview-tag">Optimal: 3 coins</span>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<!-- ======================================================================
+     Interactive Visualizer Workspace
+     ====================================================================== -->
+<section id="visualizer" class="av-section" aria-labelledby="visualizer-heading">
+    <div class="av-container"
+         id="visualizerWorkspace"
+         data-execute-url="@Url.Action("Execute", "CoinChange")"
+         data-max-amount="@Model.MaxAmount"
+         data-max-denominations="@Model.MaxDenominations"
+         data-default-amount="@Model.DefaultTargetAmount"
+         data-default-denominations="@Model.DefaultDenominations">
+
+        <div class="av-section-header">
+            <span class="av-section-eyebrow">
+                <i data-lucide="terminal" aria-hidden="true"></i>
+                Interactive Workspace
+            </span>
+            <h2 id="visualizer-heading" class="av-section-title">Coin Change Dynamic Programming Visualizer</h2>
+            <p class="av-section-subtitle">
+                Configure a target amount and coin denominations, or load a curated test scenario below to inspect every DP subproblem transition and optimal coin reconstruction.
+            </p>
+        </div>
+
+        <!-- Input & Configuration Panel -->
+        <div class="av-panel config-panel">
+            <div class="config-panel-header">
+                <div class="config-panel-title-wrap">
+                    <div class="config-panel-icon" aria-hidden="true">
+                        <i data-lucide="sliders-horizontal"></i>
+                    </div>
+                    <div>
+                        <h3 class="config-panel-title">Problem Configuration</h3>
+                        <p class="config-panel-subtitle">All validation, DP computation, and trace generation run on the ASP.NET Core backend.</p>
+                    </div>
+                </div>
+                <div class="config-limits-pills">
+                    <span class="config-limit-pill">Amount: 0–@Model.MaxAmount</span>
+                    <span class="config-limit-pill">Max Coins: @Model.MaxDenominations unique</span>
+                </div>
+            </div>
+
+            <form id="coinChangeForm" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="config-form-grid">
+                    <div class="av-field">
+                        <div class="av-field-header">
+                            <label class="av-label" for="targetAmountInput">Target Amount (A)</label>
+                            <span class="av-field-hint" id="targetAmountHint">Integer 0 – @Model.MaxAmount</span>
+                        </div>
+                        <div class="av-input-wrap">
+                            <i data-lucide="target" class="av-input-icon" aria-hidden="true"></i>
+                            <input type="text"
+                                   id="targetAmountInput"
+                                   name="targetAmountInput"
+                                   class="av-input"
+                                   inputmode="numeric"
+                                   autocomplete="off"
+                                   placeholder="e.g. 11"
+                                   value="@Model.Input.TargetAmountInput"
+                                   aria-describedby="targetAmountHint targetAmountError"
+                                   aria-invalid="false" />
+                        </div>
+                        <div id="targetAmountError" class="av-field-error" role="alert"></div>
+                    </div>
+
+                    <div class="av-field">
+                        <div class="av-field-header">
+                            <label class="av-label" for="denominationsInput">Coin Denominations (C)</label>
+                            <span class="av-field-hint" id="denominationsHint">Comma-separated positive integers</span>
+                        </div>
+                        <div class="av-input-wrap">
+                            <i data-lucide="coins" class="av-input-icon" aria-hidden="true"></i>
+                            <input type="text"
+                                   id="denominationsInput"
+                                   name="denominationsInput"
+                                   class="av-input"
+                                   autocomplete="off"
+                                   placeholder="e.g. 1, 2, 5"
+                                   value="@Model.Input.DenominationsInput"
+                                   aria-describedby="denominationsHint denominationsError"
+                                   aria-invalid="false" />
+                        </div>
+                        <div id="denominationsError" class="av-field-error" role="alert"></div>
+                    </div>
+
+                    <div class="config-form-actions">
+                        <button type="submit" id="runAlgorithmBtn" class="av-btn av-btn-primary">
+                            <span id="runBtnSpinner" class="av-spinner" hidden aria-hidden="true"></span>
+                            <span id="runBtnIcon" class="icon-slot" aria-hidden="true"><i data-lucide="play"></i></span>
+                            <span id="runBtnText">Run Algorithm</span>
+                        </button>
+                        <button type="button" id="resetBtn" class="av-btn av-btn-secondary" title="Reset inputs and clear visualizer state">
+                            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Curated Presets -->
+            @if (Model.Presets.Count > 0)
+            {
+                <div class="presets-section">
+                    <div class="presets-label-row">
+                        <span class="presets-label">
+                            <i data-lucide="zap" aria-hidden="true"></i>
+                            Quick Example Presets
+                        </span>
+                    </div>
+                    <div class="presets-grid" role="group" aria-label="Curated coin change examples">
+                        @foreach (var preset in Model.Presets)
+                        {
+                            <button type="button"
+                                    class="preset-chip"
+                                    data-preset-id="@preset.Id"
+                                    data-target="@preset.TargetAmount"
+                                    data-denominations="@preset.Denominations"
+                                    aria-pressed="false"
+                                    title="@preset.Description">
+                                <span class="preset-chip-top">
+                                    <span class="preset-chip-name">@preset.Label</span>
+                                    <span class="preset-chip-tag">@preset.Tag</span>
+                                </span>
+                                <span class="preset-chip-meta">A = @preset.TargetAmount · [@preset.Denominations]</span>
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- Validation / Execution Error Alert Banner -->
+            <div id="errorBanner" class="av-alert av-alert-danger" role="alert" hidden>
+                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                <div class="av-alert-content">
+                    <strong id="errorBannerTitle" class="av-alert-title"></strong>
+                    <div id="errorBannerMessage"></div>
+                    <ul id="errorBannerList" class="av-alert-list" hidden></ul>
+                </div>
+            </div>
+
+            <!-- Automatic Duplicate Coin Removal Notice -->
+            <div id="dedupNotice" class="av-alert av-alert-info" role="status" hidden>
+                <i data-lucide="info" aria-hidden="true"></i>
+                <div class="av-alert-content">
+                    <strong class="av-alert-title">Denominations Normalized</strong>
+                    <div id="dedupNoticeText"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clean Empty Ready State (Before First Run / After Reset) -->
+        <div id="emptyStatePanel" class="av-panel empty-state-panel">
+            <div class="empty-state-icon" aria-hidden="true">
+                <i data-lucide="sparkles"></i>
+            </div>
+            <h3 class="empty-state-title">Ready to Visualize Dynamic Programming</h3>
+            <p class="empty-state-desc">
+                Click <strong>Run Algorithm</strong> above or choose any quick preset to compute the minimum coin combination and explore the synchronized DP table step by step.
+            </p>
+            <button type="button" id="emptyQuickRunBtn" class="av-btn av-btn-primary av-btn-sm">
+                <i data-lucide="play" aria-hidden="true"></i>
+                <span>Run Default Example (@Model.DefaultTargetAmount | @Model.DefaultDenominations)</span>
+            </button>
+            <div class="empty-state-features">
+                <div class="empty-feature-card">
+                    <span class="empty-feature-card-title">
+                        <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+                        Results Dashboard
+                    </span>
+                    <p>Instant optimal coin count, exact coins selected, backtracking path, and complexity metrics.</p>
+                </div>
+                <div class="empty-feature-card">
+                    <span class="empty-feature-card-title">
+                        <i data-lucide="grid" aria-hidden="true"></i>
+                        Synchronized DP Table
+                    </span>
+                    <p>Inspect every subproblem cell from dp[0] to dp[A] with predecessor and update highlights.</p>
+                </div>
+                <div class="empty-feature-card">
+                    <span class="empty-feature-card-title">
+                        <i data-lucide="fast-forward" aria-hidden="true"></i>
+                        Interactive Replay
+                    </span>
+                    <p>Play, pause, step backward or forward, scrub across transitions, and control playback speed.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Results & Visualization Workspace -->
+        <div id="visualizationWorkspace" class="viz-workspace" hidden>
+
+            <!-- 1. Results Summary KPI Dashboard -->
+            <div class="kpi-grid" aria-label="Algorithm results summary">
+                <article id="kpiMinCoinsCard" class="av-panel kpi-card kpi-tone-primary">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Minimum Coins</span>
+                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="hash"></i></span>
+                    </div>
+                    <div id="kpiMinCoins" class="kpi-value tabular-nums">—</div>
+                    <p id="kpiMinCoinsSub" class="kpi-sub"></p>
+                </article>
+
+                <article class="av-panel kpi-card kpi-tone-primary">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Selected Coins</span>
+                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="coins"></i></span>
+                    </div>
+                    <div id="kpiSelectedCoins" class="coin-chips-wrap" aria-label="Optimal coins selected"></div>
+                    <p id="kpiSelectedCoinsSub" class="kpi-sub font-mono"></p>
+                </article>
+
+                <article class="av-panel kpi-card kpi-tone-info">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Target Amount &amp; Coins</span>
+                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="target"></i></span>
+                    </div>
+                    <div id="kpiTargetAmount" class="kpi-value tabular-nums">—</div>
+                    <div id="kpiDenominationsChips" class="coin-chips-wrap" aria-label="Normalized denominations"></div>
+                </article>
+
+                <article id="kpiStatusCard" class="av-panel kpi-card">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Algorithm Status</span>
+                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="activity"></i></span>
+                    </div>
+                    <div>
+                        <span id="kpiStatusBadge" class="status-badge">
+                            <span id="kpiStatusIconOptimal" class="icon-slot" aria-hidden="true" hidden><i data-lucide="check-circle-2"></i></span>
+                            <span id="kpiStatusIconZero" class="icon-slot" aria-hidden="true" hidden><i data-lucide="circle-dot"></i></span>
+                            <span id="kpiStatusIconNoSol" class="icon-slot" aria-hidden="true" hidden><i data-lucide="x-circle"></i></span>
+                            <span id="kpiStatusText">—</span>
+                        </span>
+                    </div>
+                    <p id="kpiStatusSummary" class="kpi-sub"></p>
+                </article>
+
+                <article class="av-panel kpi-card kpi-tone-info">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Time Complexity</span>
+                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="clock"></i></span>
+                    </div>
+                    <div id="kpiTimeComplexity" class="kpi-value is-mono">O(n × A)</div>
+                    <p id="kpiTimeComplexitySub" class="kpi-sub font-mono"></p>
+                </article>
+
+                <article class="av-panel kpi-card kpi-tone-info">
+                    <div class="kpi-head">
+                        <span class="kpi-label">Space Complexity</span>
+                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="database"></i></span>
+                    </div>
+                    <div id="kpiSpaceComplexity" class="kpi-value is-mono">O(A)</div>
+                    <p id="kpiRuntimeSub" class="kpi-sub"></p>
+                </article>
+            </div>
+
+            <!-- 2. Optimal Coin Reconstruction Trail -->
+            <div id="reconstructionPanel" class="av-panel reconstruction-panel" hidden>
+                <div class="reconstruction-header">
+                    <h3 class="reconstruction-title">
+                        <i data-lucide="git-branch" aria-hidden="true"></i>
+                        <span>Optimal Solution Reconstruction Path</span>
+                    </h3>
+                    <span id="reconstructionMeta" class="reconstruction-meta"></span>
+                </div>
+                <div id="reconstructionTrack" class="reconstruction-track" aria-label="Backtracking coin reconstruction sequence"></div>
+            </div>
+
+            <!-- 3. Algorithm Playback Controls & Step Timeline -->
+            <section id="playbackSection" class="av-panel playback-panel" aria-labelledby="playback-heading">
+                <div class="playback-header">
+                    <div class="playback-title-group">
+                        <h3 id="playback-heading" class="playback-title">Execution Playback Controls</h3>
+                        <span id="playbackModePill" class="playback-mode-pill">Ready</span>
+                    </div>
+                </div>
+
+                <div class="playback-controls-row">
+                    <div class="playback-btn-group" role="group" aria-label="Step playback controls">
+                        <button type="button" id="playBtn" class="ctrl-btn is-play" title="Play step-by-step animation">
+                            <i data-lucide="play" aria-hidden="true"></i>
+                            <span>Play</span>
+                        </button>
+                        <button type="button" id="pauseBtn" class="ctrl-btn is-pause" disabled title="Pause animation">
+                            <i data-lucide="pause" aria-hidden="true"></i>
+                            <span>Pause</span>
+                        </button>
+                        <button type="button" id="prevStepBtn" class="ctrl-btn" disabled title="Step backward (Left Arrow)">
+                            <i data-lucide="skip-back" aria-hidden="true"></i>
+                            <span>Previous</span>
+                        </button>
+                        <button type="button" id="nextStepBtn" class="ctrl-btn" disabled title="Step forward (Right Arrow)">
+                            <i data-lucide="skip-forward" aria-hidden="true"></i>
+                            <span>Next</span>
+                        </button>
+                        <button type="button" id="restartBtn" class="ctrl-btn" disabled title="Restart at Step 0 (Initial DP state)">
+                            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                            <span>Restart</span>
+                        </button>
+                        <button type="button" id="skipEndBtn" class="ctrl-btn" disabled title="Jump to final completed DP table">
+                            <i data-lucide="chevrons-right" aria-hidden="true"></i>
+                            <span>Final</span>
+                        </button>
+                    </div>
+
+                    <div class="speed-control">
+                        <label for="speedSelect" class="speed-label">Speed</label>
+                        <select id="speedSelect" class="av-select" aria-label="Animation playback speed">
+                            <option value="0.25">0.25× (Very Slow)</option>
+                            <option value="0.5">0.5× (Slow)</option>
+                            <option value="1" selected>1× (Normal)</option>
+                            <option value="2">2× (Fast)</option>
+                            <option value="4">4× (Very Fast)</option>
+                            <option value="8">8× (Turbo)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="scrubber-block">
+                    <div class="scrubber-meta">
+                        <span id="stepCounterLabel" class="scrubber-step-text tabular-nums">Step 0 of 0</span>
+                        <span id="stepProgressPct" class="scrubber-pct-text tabular-nums">0%</span>
+                    </div>
+                    <input type="range"
+                           id="stepScrubber"
+                           class="av-range"
+                           min="0"
+                           max="0"
+                           value="0"
+                           aria-label="Scrub algorithm execution step" />
+                </div>
+            </section>
+
+            <!-- 4. Live Execution Step Inspector -->
+            <section id="stepInspectorSection" class="av-panel step-inspector-panel" aria-labelledby="inspectorTitle">
+                <div class="inspector-top">
+                    <div class="inspector-heading-wrap">
+                        <h3 id="inspectorTitle" class="inspector-title">Execution Step Inspector</h3>
+                        <code id="inspectorFormula" class="inspector-formula">dp[0] = 0</code>
+                    </div>
+                    <span id="inspectorDecisionBadge" class="decision-badge is-initial">
+                        <span id="decisionIconImproved" class="icon-slot" aria-hidden="true" hidden><i data-lucide="trending-down"></i></span>
+                        <span id="decisionIconTie" class="icon-slot" aria-hidden="true" hidden><i data-lucide="equal"></i></span>
+                        <span id="decisionIconNotBetter" class="icon-slot" aria-hidden="true" hidden><i data-lucide="minus-circle"></i></span>
+                        <span id="decisionIconUnreachable" class="icon-slot" aria-hidden="true" hidden><i data-lucide="ban"></i></span>
+                        <span id="decisionIconInitial" class="icon-slot" aria-hidden="true"><i data-lucide="flag"></i></span>
+                        <span id="inspectorDecisionText">Initial State</span>
+                    </span>
+                </div>
+
+                <div class="inspector-metrics-grid">
+                    <div id="metricAmountCard" class="inspector-metric">
+                        <span class="inspector-metric-label">Current Amount (x)</span>
+                        <span id="metricCurrentAmount" class="inspector-metric-value">—</span>
+                    </div>
+                    <div class="inspector-metric">
+                        <span class="inspector-metric-label">Current Coin (c)</span>
+                        <span id="metricCurrentCoin" class="inspector-metric-value">—</span>
+                    </div>
+                    <div id="metricPredCard" class="inspector-metric">
+                        <span class="inspector-metric-label">Predecessor dp[x − c]</span>
+                        <span id="metricPredecessor" class="inspector-metric-value">—</span>
+                    </div>
+                    <div class="inspector-metric">
+                        <span class="inspector-metric-label">Candidate (prev + 1)</span>
+                        <span id="metricCandidate" class="inspector-metric-value">—</span>
+                    </div>
+                    <div class="inspector-metric">
+                        <span class="inspector-metric-label">Best Before dp[x]</span>
+                        <span id="metricBestBefore" class="inspector-metric-value">—</span>
+                    </div>
+                    <div id="metricBestAfterCard" class="inspector-metric">
+                        <span class="inspector-metric-label">Best After dp[x]</span>
+                        <span id="metricBestAfter" class="inspector-metric-value">—</span>
+                    </div>
+                </div>
+
+                <div id="inspectorExplanationWrap" class="inspector-explanation" aria-live="polite">
+                    <i data-lucide="message-square-code" aria-hidden="true"></i>
+                    <span id="inspectorExplanation"></span>
+                </div>
+            </section>
+
+            <!-- 5. Interactive Dynamic Programming Table -->
+            <section id="dpTableSection" class="av-panel dp-table-panel" aria-labelledby="dp-table-heading">
+                <div class="dp-table-header">
+                    <div class="dp-table-title-wrap">
+                        <h3 id="dp-table-heading" class="dp-table-title">Dynamic Programming Table (<code class="font-mono">dp[0..A]</code>)</h3>
+                        <span id="dpTableMetaPill" class="dp-table-meta-pill tabular-nums"></span>
+                    </div>
+                    <label class="dp-autoscroll-toggle" for="autoScrollToggle">
+                        <input type="checkbox" id="autoScrollToggle" checked />
+                        <span>Auto-scroll active cell</span>
+                    </label>
+                </div>
+
+                <!-- Accessible Legend (Color + Pattern + Label) -->
+                <div class="dp-legend" role="list" aria-label="DP table state legend">
+                    <span class="dp-legend-item" role="listitem"><span class="legend-swatch is-base" aria-hidden="true"></span>Base (0)</span>
+                    <span class="dp-legend-item" role="listitem"><span class="legend-swatch is-current" aria-hidden="true"></span>Current (x)</span>
+                    <span class="dp-legend-item" role="listitem"><span class="legend-swatch is-predecessor" aria-hidden="true"></span>Predecessor (x − c)</span>
+                    <span class="dp-legend-item" role="listitem"><span class="legend-swatch is-updated" aria-hidden="true"></span>Updated</span>
+                    <span class="dp-legend-item" role="listitem"><span class="legend-swatch is-computed" aria-hidden="true"></span>Computed</span>
+                    <span class="dp-legend-item" role="listitem"><span class="legend-swatch is-unreachable" aria-hidden="true"></span>Unreachable (∞)</span>
+                    <span class="dp-legend-item" role="listitem"><span class="legend-swatch is-target" aria-hidden="true"></span>Target (A)</span>
+                    <span class="dp-legend-item" role="listitem"><span class="legend-swatch is-path" aria-hidden="true"></span>Optimal Path</span>
+                </div>
+
+                <!-- Overflow-Safe Horizontally Scrollable Table Container -->
+                <div id="dpTableScroll" class="dp-table-scroll" tabindex="0" role="region" aria-label="Dynamic programming table cells">
+                    <div id="dpCellsTrack" class="dp-cells-track"></div>
+                </div>
+
+                <div class="dp-cell-detail-bar">
+                    <span id="dpCellDetailText" class="dp-cell-detail-text">Click any cell to inspect its value and last coin used.</span>
+                    <span class="dp-keyboard-hint">
+                        Step shortcuts: <kbd>←</kbd> <kbd>→</kbd>
+                    </span>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================================
+     Educational Algorithm Guide (#algorithm-guide)
+     ====================================================================== -->
+<section id="algorithm-guide" class="av-section guide-section" aria-labelledby="guide-heading">
+    <div class="av-container">
+        <div class="av-section-header">
+            <span class="av-section-eyebrow">
+                <i data-lucide="graduation-cap" aria-hidden="true"></i>
+                Algorithm Guide
+            </span>
+            <h2 id="guide-heading" class="av-section-title">How Bottom-Up Coin Change Works</h2>
+            <p class="av-section-subtitle">
+                A concise engineering breakdown of why Dynamic Programming guarantees the exact minimum number of coins, how optimal coins are reconstructed, and why greedy heuristics can fail.
+            </p>
+        </div>
+
+        <div class="guide-grid">
+            <!-- 01 -->
+            <article class="av-panel guide-card">
+                <div class="guide-card-head">
+                    <span class="guide-card-num">01</span>
+                    <h3 class="guide-card-title">What is the Coin Change Problem?</h3>
+                </div>
+                <p>
+                    Given a target amount <code class="font-mono">A</code> and a set of positive integer coin denominations
+                    <code class="font-mono">C = {c₁, c₂, …, cₙ}</code> (with an unlimited supply of each coin), the objective is to find the
+                    <strong>minimum number of coins</strong> required to sum exactly to <code class="font-mono">A</code>—or determine that no valid combination exists.
+                </p>
+            </article>
+
+            <!-- 02 -->
+            <article class="av-panel guide-card">
+                <div class="guide-card-head">
+                    <span class="guide-card-num">02</span>
+                    <h3 class="guide-card-title">What is Dynamic Programming?</h3>
+                </div>
+                <p>
+                    Dynamic Programming (DP) solves complex optimization problems by breaking them into smaller, simpler subproblems, storing each subproblem's optimal answer in a table, and reusing those results instead of recomputing them.
+                </p>
+                <ul class="guide-list">
+                    <li><strong>Optimal Substructure:</strong> The best solution for amount <code class="font-mono">x</code> builds directly on the best solution for <code class="font-mono">x − c</code>.</li>
+                    <li><strong>Overlapping Subproblems:</strong> Many larger amounts query the exact same smaller subproblem <code class="font-mono">dp[k]</code> repeatedly.</li>
+                </ul>
+            </article>
+
+            <!-- 03 -->
+            <article class="av-panel guide-card">
+                <div class="guide-card-head">
+                    <span class="guide-card-num">03</span>
+                    <h3 class="guide-card-title">The Recurrence Relation</h3>
+                </div>
+                <p>
+                    Let <code class="font-mono">dp[x]</code> represent the minimum coins needed to form amount <code class="font-mono">x</code>:
+                </p>
+                <div class="guide-formula-block">
+                    <div><span class="formula-emerald">dp[0] = 0</span> <span class="formula-comment">// Base case: 0 coins to make amount 0</span></div>
+                    <div>dp[1..A] = ∞ <span class="formula-comment">// Initially unreachable</span></div>
+                    <div><span class="formula-accent">dp[x] = min(dp[x], dp[x − c] + 1)</span> <span class="formula-comment">∀ c ∈ C, c ≤ x</span></div>
+                </div>
+            </article>
+
+            <!-- 04 -->
+            <article class="av-panel guide-card">
+                <div class="guide-card-head">
+                    <span class="guide-card-num">04</span>
+                    <h3 class="guide-card-title">Why Dynamic Programming Works</h3>
+                </div>
+                <p>
+                    By filling <code class="font-mono">dp[x]</code> bottom-up from <code class="font-mono">x = 1</code> to <code class="font-mono">A</code>, every predecessor state <code class="font-mono">dp[x − c]</code> is strictly smaller than <code class="font-mono">x</code> and therefore already finalized before <code class="font-mono">dp[x]</code> is evaluated. Testing every feasible coin guarantees no optimal combination is ever overlooked.
+                </p>
+            </article>
+
+            <!-- 05 Full-width Backtracking Reconstruction Visual Card -->
+            <article class="av-panel guide-card guide-card-wide">
+                <div class="guide-card-head">
+                    <span class="guide-card-num">05</span>
+                    <h3 class="guide-card-title">How Solution Reconstruction Works</h3>
+                </div>
+                <p>
+                    Whenever a coin <code class="font-mono">c</code> strictly improves <code class="font-mono">dp[x]</code>, the solver records <code class="font-mono">coinUsed[x] = c</code>. After filling the table, we backtrack from <code class="font-mono">remaining = A</code> down to <code class="font-mono">0</code> by collecting <code class="font-mono">coinUsed[remaining]</code> and subtracting it at each step:
+                </p>
+                <div class="reconstruction-track" aria-label="Example backtracking sequence for target 11 with coins 1, 2, 5">
+                    <span class="recon-node is-start">11 (dp=3)</span>
+                    <span class="recon-edge">− coin 1 →</span>
+                    <span class="recon-node">10 (dp=2)</span>
+                    <span class="recon-edge">− coin 5 →</span>
+                    <span class="recon-node">5 (dp=1)</span>
+                    <span class="recon-edge">− coin 5 →</span>
+                    <span class="recon-node is-base">0 (Base)</span>
+                </div>
+            </article>
+
+            <!-- 06 & 07 Perfectly Paired Complexity Cards -->
+            <article class="av-panel guide-card">
+                <div class="guide-card-head">
+                    <span class="guide-card-num">06</span>
+                    <h3 class="guide-card-title">Time Complexity</h3>
+                </div>
+                <span class="guide-complexity-pill">O(n × A)</span>
+                <p>
+                    The outer loop evaluates each subproblem amount <code class="font-mono">1..A</code>, and for each amount the inner loop tests up to <code class="font-mono">n</code> distinct coin denominations in constant <code class="font-mono">O(1)</code> work per transition—yielding pseudo-polynomial time complexity <code class="font-mono">O(n × A)</code>.
+                </p>
+            </article>
+
+            <article class="av-panel guide-card">
+                <div class="guide-card-head">
+                    <span class="guide-card-num">07</span>
+                    <h3 class="guide-card-title">Space Complexity</h3>
+                </div>
+                <span class="guide-complexity-pill">O(A) Core · +Trace for Playback</span>
+                <p>
+                    The core bottom-up algorithm allocates two 1D arrays of size <code class="font-mono">A + 1</code> (<code class="font-mono">dp[]</code> and <code class="font-mono">coinUsed[]</code>), using <strong><code class="font-mono">O(A)</code> auxiliary space</strong>. Capturing the step-by-step execution trace for interactive replay adds visualization memory proportional to transitions (<code class="font-mono">O(n × A)</code>), safely bounded by <code class="font-mono">A ≤ @Model.MaxAmount</code>.
+                </p>
+            </article>
+
+            <!-- 08 Featured Greedy vs DP Comparison -->
+            <article class="av-panel guide-card guide-card-featured">
+                <div class="guide-card-head">
+                    <span class="guide-card-num">08</span>
+                    <h3 class="guide-card-title">Why Greedy Can Fail — Classic Counterexample</h3>
+                </div>
+                <p>
+                    A greedy algorithm always picks the largest coin that fits the remaining amount. While this works for some standard currency systems, it fails on non-canonical coin sets such as <strong>Target Amount = <code class="font-mono">6</code></strong> with <strong>Coins = <code class="font-mono">[1, 3, 4]</code></strong>:
+                </p>
+
+                <div class="greedy-compare-grid">
+                    <div class="compare-box is-greedy">
+                        <div class="compare-box-header">
+                            <span class="compare-box-title">Greedy Approach</span>
+                            <span class="compare-verdict is-bad">Suboptimal · 3 Coins</span>
+                        </div>
+                        <div class="compare-equation">4 + 1 + 1 = 6</div>
+                        <p>
+                            Immediately grabs the largest coin (<code class="font-mono">4</code>), leaving remainder <code class="font-mono">2</code>, which forces two <code class="font-mono">1</code>-coins—totaling <strong>3 coins</strong>.
+                        </p>
+                    </div>
+
+                    <div class="compare-box is-dp">
+                        <div class="compare-box-header">
+                            <span class="compare-box-title">Dynamic Programming</span>
+                            <span class="compare-verdict is-good">Optimal · 2 Coins</span>
+                        </div>
+                        <div class="compare-equation">3 + 3 = 6</div>
+                        <p>
+                            Evaluates all feasible choices: <code class="font-mono">dp[6] = min(dp[5]+1, dp[3]+1, dp[2]+1) = min(3, 2, 3) = 2</code>—discovering the true optimum of <strong>2 coins</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="guide-featured-footer">
+                    <span class="kpi-sub">Want to watch DP beat Greedy transition by transition?</span>
+                    <button type="button" class="av-btn av-btn-primary av-btn-sm" data-preset-load="greedy-failure">
+                        <i data-lucide="zap" aria-hidden="true"></i>
+                        <span>Load Greedy Trap (6 | 1, 3, 4) into Visualizer</span>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
