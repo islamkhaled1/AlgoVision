@@ -14,7 +14,6 @@ html {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
 }
 
 section[id],
@@ -38,11 +37,52 @@ body {
         radial-gradient(ellipse 80% 48% at 15% -6%, var(--bg-ambient-1), transparent 62%),
         radial-gradient(ellipse 68% 44% at 86% 2%, var(--bg-ambient-2), transparent 58%),
         radial-gradient(ellipse 52% 38% at 50% 42%, var(--bg-ambient-3), transparent 65%);
-    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100% 980px;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+
+img,
+svg {
+    vertical-align: middle;
+    max-width: 100%;
+}
+
+strong,
+b {
+    font-weight: 700;
+}
+
+.av-icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.av-icon {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    display: inline-block;
 }
 
 main {
@@ -56,10 +96,13 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.025em;
     line-height: 1.2;
     margin-top: 0;
+    margin-bottom: 0.5rem;
 }
 
 p {
     color: var(--text-secondary);
+    margin-top: 0;
+    margin-bottom: 1rem;
 }
 
 a {
@@ -142,12 +185,13 @@ select:focus-visible,
     box-shadow: var(--focus-ring);
 }
 
-/* Custom Layout Container */
+/* Custom Layout Container (Safe-area aware) */
 .av-container {
     width: 100%;
     max-width: 1280px;
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-left: max(24px, env(safe-area-inset-left));
+    padding-right: max(24px, env(safe-area-inset-right));
 }
 
 /* Section Rhythm */
@@ -212,7 +256,6 @@ select:focus-visible,
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
-    transition: background-color var(--transition-normal), border-color var(--transition-fast), box-shadow var(--transition-normal);
 }
 
 /* Custom Themed Scrollbars */

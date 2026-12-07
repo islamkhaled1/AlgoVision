@@ -276,3 +276,109 @@ All screenshots were captured directly from live Chrome (`http://localhost:5080`
 - `C:\Users\islam\.gemini\antigravity\brain\b14987a5-a633-494d-8170-452f7282165f\scratch\screenshots\round2_08_mobile_drawer_dptable_nav.png`
 - `C:\Users\islam\.gemini\antigravity\brain\b14987a5-a633-494d-8170-452f7282165f\scratch\screenshots\round2_09_mobile_playback_inspector.png`
 - `C:\Users\islam\.gemini\antigravity\brain\b14987a5-a633-494d-8170-452f7282165f\scratch\screenshots\round2_10_mobile_card08_footer.png`
+
+---
+
+## Round 3 — Mobile Optimization, Performance, Links & README Independent Audit
+
+**Auditor:** Independent Judge Agent (Veto Authority)  
+**Target Application:** Release Production build running live at `http://localhost:5085` (`/` and `/CoinChange/Error`)  
+**Audit Method:** Independent real Google Chrome Playwright verification across **all 9 viewports** (`320, 360, 375, 390, 414, 430, 768, 1024, 1366`), independent sequential **Lighthouse Mobile & Desktop** runs, HTTP header & network payload forensics, full DOM link audit on `/` and `/CoinChange/Error`, full line-by-line `README.md` + screenshot audit, live interactive functional testing, `dotnet test` execution, and direct visual inspection of **24 real rendered screenshots**.
+
+### Round 3 Binding Verdict
+
+> **VERDICT: `PASS` (RELEASE APPROVED)**  
+> **Round 3 Score:** **99 / 100** (Pass gate: `>= 95 / 100`, `0 Critical`, `0 Major`)  
+> **Defect Count:** **0 Critical** · **0 Major** · **0 Minor** · **2 Optional Non-Blocking Polish Notes**
+
+---
+
+### 1. Responsive UI Matrix — All 9 Viewports (Empty State + Active `11 / 1, 2, 5`)
+
+| Viewport | Empty `docOverflow` | Active `docOverflow` | Unintended Element Overflow / Clipping | Mobile Inputs (`<768px`) | Touch Targets `<40px` | Sticky Header (`backdrop-filter`) | Greedy Trap Bar (Overlap / Clip / Missing) | Drawer & Anchor Clearance | Status |
+|---|---:|---:|---|---|---|---|---|---|---|
+| **`320×568`** | `0` | `0` | `0` *(only `.dp-table-scroll` & `.reconstruction-track` scroll)* | `16px` (`44–48px` tall) | **`0`** | `63px`, `none`, `rgba(11,16,32,0.96)` | `0` overlap · `0` clip · `0` missing | Open/Close OK · Guide `+105px` · DP Table `+121px` | **PASS** |
+| **`360×740`** | `0` | `0` | `0` | `16px` (`48px` tall) | **`0`** | `63px`, `none`, `rgba(11,16,32,0.96)` | `0` overlap · `0` clip · `0` missing | Open/Close OK · Guide `+105px` | **PASS** |
+| **`375×667`** | `0` | `0` | `0` | `16px` (`48px` tall) | **`0`** | `63px`, `none`, `rgba(11,16,32,0.96)` | `0` overlap · `0` clip · `0` missing | Open/Close OK · Guide `+105px` | **PASS** |
+| **`390×844`** | `0` | `0` | `0` | `16px` (`44–48px` tall) | **`0`** | `63px`, `none`, `rgba(11,16,32,0.96)` | `0` overlap · `0` clip · `0` missing | Open/Close OK · Guide `+105px` · DP Table `+124px` | **PASS** |
+| **`414×896`** | `0` | `0` | `0` | `16px` (`48px` tall) | **`0`** | `63px`, `none`, `rgba(11,16,32,0.96)` | `0` overlap · `0` clip · `0` missing | Open/Close OK · Guide `+105px` | **PASS** |
+| **`430×932`** | `0` | `0` | `0` | `16px` (`48px` tall) | **`0`** | `63px`, `none`, `rgba(11,16,32,0.96)` | `0` overlap · `0` clip · `0` missing | Open/Close OK · Guide `+105px` | **PASS** |
+| **`768×1024`** | `0` | `0` | `0` | `15.04px` (`46px` tall) | N/A (`>=768px`) | `69px`, `none`, `rgba(11,16,32,0.96)` | `0` overlap · `0` clip · `0` missing | Open/Close OK · Guide `+99px` | **PASS** |
+| **`1024×768`** | `0` | `0` | `0` | `15.04px` (`46px` tall) | N/A (`>=768px`) | `69px`, `blur(12px)`, `rgba(11,16,32,0.84)` | `0` overlap · `0` clip · `0` missing | Desktop nav visible | **PASS** |
+| **`1366×768`** | `0` | `0` | `0` | `15.04px` (`46px` tall) | N/A (`>=768px`) | `69px`, `blur(12px)`, `rgba(11,16,32,0.84)` | `0` overlap · `0` clip · `0` missing | Desktop nav visible · Zero regressions | **PASS** |
+
+- **Special Priority — Load / Greedy / Trap Information Bar (`.greedy-trap-bar` & Card 08 Greedy vs DP):**
+  - Verified across all 9 viewports and visually inspected at `320px`, `360px`, `390px`, `768px`, and `1366px`.
+  - All 5 required items (`Target 6`, `Coins 1, 3, 4`, `Greedy 3 coins`, `DP 2 coins`, `"Load Greedy Trap into Visualizer"`) render visibly with zero clipping, zero overlap, and zero hidden elements: crisp balanced **2×2 pill grid + full-width CTA** on mobile (`320–430px`), clean wrapping row on tablet (`768px`), and single-row desktop bar (`1366px`).
+  - Clicking `"Load Greedy Trap into Visualizer"` loaded `6 / 1, 3, 4` into the visualizer and returned `Minimum Coins = 2`, `3 + 3 = 6 (2×3)`, `Optimal Solution Found`, and `dp = [0, 1, 2, 1, 1, 2, 2]`.
+- **Larger Mobile DP Table Scroll (`63 / 1, 5, 10, 21, 25`, 64 cells):**
+  - `320px`: `docOverflow = 0`, `minCoins = 3`, `dpClientWidth = 268px`, `dpScrollWidth = 5264px` (clean internal horizontal scroll).
+  - `390px`: `docOverflow = 0`, `minCoins = 3`, `dpClientWidth = 326px`, `dpScrollWidth = 5264px`.
+- **Step Inspector Labels & Fixed Background Check:** `0` clipped `.inspector-metric-label` elements across all 9 viewports; `0` elements using `background-attachment: fixed` across all 9 viewports.
+- **`/CoinChange/Error` Responsive Check:** Verified at `320px`, `390px`, and `1366px` — `HTTP 200`, `docOverflow = 0`, `0` console errors, `0` stack traces, clean wrapped Request ID, intact navbar & footer.
+
+---
+
+### 2. Performance & Network Audit (Independent Lighthouse + HTTP Forensics)
+
+| Metric | Live BEFORE Baseline | Round 3 Mobile (Independent) | Round 3 Desktop (Independent) | Delta vs Baseline |
+|---|---:|---:|---:|---|
+| **Lighthouse Performance** | `45` | **`95`** | **`100`** | **+50 pts (Mobile)** |
+| **Lighthouse Accessibility** | — | **`100`** | **`100`** | Perfect |
+| **Lighthouse Best Practices** | — | **`100`** | **`100`** | Perfect |
+| **Lighthouse SEO** | — | **`100`** | **`100`** | Perfect |
+| **First Contentful Paint (FCP)** | — | **`0.9 s`** | **`0.3 s`** | Fast |
+| **Largest Contentful Paint (LCP)** | `4.4 s` | **`0.9 s`** | **`0.3 s`** | **−3.5 s (−80%)** |
+| **Total Blocking Time (TBT)** | `2,470 ms` | **`250 ms`** | **`0 ms`** | **−2,220 ms (−90%)** |
+| **Cumulative Layout Shift (CLS)** | — | **`0.002`** | **`0.009`** | Near-zero |
+| **Speed Index** | — | **`0.9 s`** | **`0.3 s`** | Fast |
+| **Total Page Transfer / Requests** | — | **`155 KiB` / `9` requests** | **`156 KiB` / `9` requests** | Lean |
+
+- **Bundling & Asset Hygiene Verified Live:**
+  - Single bundled stylesheet: `/css/algovision.min.css?v=...` (`15.9 KiB` Brotli transfer / `55.7 KiB` decoded, `Cache-Control: public, max-age=31536000, immutable`).
+  - Single deferred script: `/js/algovision.min.js?v=...` (`20.4 KiB` Brotli transfer / `79.1 KiB` decoded, `Cache-Control: public, max-age=31536000, immutable`).
+  - **Zero** `bootstrap.min.css` requests; **zero** `lucide.min.js` requests.
+  - Inline **42-icon** Lucide SVG sprite verified in live DOM (`42` `<symbol>` nodes).
+  - Non-render-blocking async Google Fonts verified (`preload` + `media="print" onload="this.media='all'"`).
+  - Brotli (`br`) compression and security headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`) verified on document and static assets.
+
+---
+
+### 3. Mandatory Links & README Audit
+
+| Requirement | Verified Live Result (`/` & `/CoinChange/Error`) | Status |
+|---|---|---|
+| Navbar GitHub Button | `href="https://github.com/islamkhaled1/AlgoVision"`, `target="_blank"`, `rel="noopener noreferrer"`, visible SVG + `"GitHub"` (`96×40px`) on BOTH `/` and `/CoinChange/Error` | **PASS** |
+| Footer Attribution Link | Clickable `<a>` with exact text `"Developed by Islam Khaled"`, `href="https://github.com/islamkhaled1"`, `target="_blank"`, `rel="noopener noreferrer"` on BOTH `/` and `/CoinChange/Error` | **PASS** |
+| Zero Project Repo Links in Footer | `repoLinkInFooterCount === 0` on BOTH `/` and `/CoinChange/Error` (Footer links strictly to personal GitHub `https://github.com/islamkhaled1` & LinkedIn `https://www.linkedin.com/in/islamkhaledfouad/`) | **PASS** |
+| `README.md` Link Clarity & Restraint | Repo URL appears only in `git clone` and `Project Links` (no spam/repetition). Clean distinction between Live Website (`https://algovision.runasp.net`), Source Code Repository (`https://github.com/islamkhaled1/AlgoVision`), and Personal GitHub Profile (`https://github.com/islamkhaled1`) under Author. | **PASS** |
+| `README.md` Screenshots & Factual Accuracy | All 4 embedded screenshots (`docs/screenshots/desktop-hero.png`, `desktop-visualizer.png`, `mobile-nav.png`, `mobile-greedy-trap-bar.png`) exist on disk, visually verified as Dark Mode only (zero Night Mode UI). Verified `.NET SDK 10.0.404`, `42` SVG symbols, `65 + 12 + 23 = 100` tests, exact file tree, exact `appsettings.json` bounds, all 5 linked reports present, `0` credentials/secrets. | **PASS** |
+
+---
+
+### 4. Functional Flows, Dark-Only Theme & Automated Tests
+
+- **Automated Test Suite:** `dotnet test d:\repos\AlgoVision\AlgoVision.sln --verbosity minimal` → **`100 / 100` Passed (`0` Failed, `0` Skipped, `1s`)**.
+- **Classic (`11 / 1, 2, 5`):** Min `3`, `5 + 5 + 1 = 11 (2×5, 1×1)`, `Optimal Solution Found`, trail `Target 11 − coin 1 → 10 − coin 5 → 5 − coin 5 → 0 (Base)`, DP `[0, 1, 1, 2, 2, 1, 2, 2, 3, 3, 2, 3]`. Playback verified: Restart (`Step 0 of 28`, `[0, ∞×11]`) → Next ×3 (`Step 3 of 28`, `dp[2] = 1`, `Updated`) → Prev ×1 (`Step 2 of 28`, `dp[2] = 2` rollback) → Play (rapid click safe) → Pause (`Step 4 of 28`, steady after 1.2s wait) → Speed `4×` to Step 28 → Reset (`emptyVisible: true`, `workspaceHidden: true`, `Step 0 of 0`).
+- **Greedy Trap (`6 / 1, 3, 4` via Card 08 CTA):** Min `2`, `3 + 3 = 6 (2×3)`, DP `[0, 1, 2, 1, 1, 2, 2]` (beats Greedy `4 + 1 + 1 = 3`).
+- **No Solution (`7 / 2, 4`):** `No Solution` pill (no fake integer), `No Solution Exists`, DP `[0, ∞, 1, ∞, 1, ∞, 2, ∞]`.
+- **Zero Target (`0 / 1, 2, 5`):** Min `0`, `Empty (0 coins)`, `1 cell · dp[0] = 0`, scrubber disabled at `1 / 1`, DP `[0]`.
+- **Invalid Input (`-5`):** Styled `Input Validation Error` banner + inline field error `"Target amount cannot be negative."`, `0` uncaught JS exceptions, `0` stack traces.
+- **Dark Mode Intact / Zero Night Mode:** Canvas `#0B1020` (`rgb(11, 16, 32)`), `0 / 41` hot-pink `<code>` tags, `0` theme-toggle elements, `0` Night Mode CSS rules, `0` `localStorage` keys, `0` Night Mode references in `AlgoVision/`.
+- **Console & Network Health:** `0` browser console errors, `0` `pageerror` exceptions, `0` unexpected failed network requests (only expected HTTP 400 JSON response during intentional `-5` invalid input check).
+
+---
+
+### 5. Optional Non-Blocking Polish Notes (Round 3)
+
+- **[R3-P1]** Lighthouse Desktop informational `label-content-name-mismatch` (weight 0; Accessibility remains `100`): `<a class="av-brand" aria-label="AlgoVision Home">` omits visible `.av-brand-badge` text (`"DP Visualizer"`) from its accessible name. Adding `aria-hidden="true"` to `.av-brand-badge` or removing redundant `aria-label` would silence this hint.
+- **[R3-P2]** Optional identifier-mangling minification of `algovision.min.js` (~7 KiB savings) and `asp-append-version="true"` on `favicon.svg` (currently `max-age=86400`).
+
+---
+
+### Round 3 Independent Evidence Index (Scratch Artifacts — Outside Repo)
+
+- Lighthouse JSONs: `C:\Users\islam\.gemini\antigravity\brain\7019b286-6401-46d6-a73c-f66b2521a4b0\scratch\judge-mobile-audit\lh-mobile.json`, `lh-desktop.json`
+- Playwright Forensic Report: `C:\Users\islam\.gemini\antigravity\brain\7019b286-6401-46d6-a73c-f66b2521a4b0\scratch\judge-mobile-audit\judge-report.json`
+- Visually Inspected Screenshots (`320px`, `360px`, `390px`, `768px`, `1366px` + Error pages + Config forms): `C:\Users\islam\.gemini\antigravity\brain\7019b286-6401-46d6-a73c-f66b2521a4b0\scratch\judge-mobile-audit\vp_*.png` & `error_*.png`
+

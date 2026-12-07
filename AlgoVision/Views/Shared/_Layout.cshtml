@@ -2,28 +2,27 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="AlgoVision — Interactive Coin Change Dynamic Programming Algorithm Visualizer with synchronized DP table, step-by-step execution trace, and optimal solution reconstruction." />
+    <meta name="theme-color" content="#0B1020" />
     <title>@ViewData["Title"] — AlgoVision</title>
 
     <link rel="icon" type="image/svg+xml" href="~/images/favicon.svg" />
 
-    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <!-- AlgoVision Single Bundled Dark Mode Stylesheet (built from modular CSS sources) -->
+    <link rel="stylesheet" href="~/css/algovision.min.css" asp-append-version="true" />
+
+    <!-- Non-render-blocking Google Fonts (Space Grotesk, Inter, JetBrains Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
-    <!-- Locally hosted Bootstrap 5.3.3 structural foundation -->
-    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" asp-append-version="true" />
-
-    <!-- AlgoVision Modular Design System -->
-    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/visualizer.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/responsive.css" asp-append-version="true" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" />
+    </noscript>
 </head>
 <body>
+    @await Html.PartialAsync("_LucideIconsSprite")
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="av-navbar">
@@ -88,7 +87,7 @@
                         aria-controls="mobileDrawer"
                         aria-label="Toggle navigation menu"
                         title="Menu">
-                    <i data-lucide="menu" aria-hidden="true"></i>
+                    <svg class="av-icon" aria-hidden="true"><use href="#av-icon-menu" /></svg>
                 </button>
             </div>
         </div>
@@ -98,19 +97,19 @@
                 <li>
                     <a class="av-mobile-nav-link" href="@Url.Action("Index", "CoinChange")#visualizer">
                         <span>Visualizer</span>
-                        <i data-lucide="chevron-right" aria-hidden="true"></i>
+                        <svg class="av-icon" aria-hidden="true"><use href="#av-icon-chevron-right" /></svg>
                     </a>
                 </li>
                 <li>
                     <a class="av-mobile-nav-link" href="@Url.Action("Index", "CoinChange")#dpTableSection">
                         <span>DP Table</span>
-                        <i data-lucide="chevron-right" aria-hidden="true"></i>
+                        <svg class="av-icon" aria-hidden="true"><use href="#av-icon-chevron-right" /></svg>
                     </a>
                 </li>
                 <li>
                     <a class="av-mobile-nav-link" href="@Url.Action("Index", "CoinChange")#algorithm-guide">
                         <span>Algorithm Guide</span>
-                        <i data-lucide="chevron-right" aria-hidden="true"></i>
+                        <svg class="av-icon" aria-hidden="true"><use href="#av-icon-chevron-right" /></svg>
                     </a>
                 </li>
             </ul>
@@ -132,13 +131,17 @@
             </div>
 
             <div class="av-footer-developer">
-                <span class="av-footer-credit">Developed by Islam Khaled</span>
+                <a class="av-footer-credit av-footer-credit-link"
+                   href="https://github.com/islamkhaled1"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Developed by Islam Khaled — GitHub Profile (opens in new tab)">Developed by Islam Khaled</a>
                 <div class="av-social-links">
                     <a class="av-social-link"
-                       href="https://github.com/islamkhaled1/AlgoVision"
+                       href="https://github.com/islamkhaled1"
                        target="_blank"
                        rel="noopener noreferrer"
-                       aria-label="AlgoVision Repository on GitHub (opens in new tab)">
+                       aria-label="Islam Khaled on GitHub (opens in new tab)">
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M12 0.297C5.37 0.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
                         </svg>
@@ -159,15 +162,8 @@
         </div>
     </footer>
 
-    <!-- Locally hosted Lucide Icons UMD -->
-    <script defer src="~/lib/lucide/lucide.min.js" asp-append-version="true"></script>
-
-    <!-- AlgoVision Modular Vanilla JS -->
-    <script defer src="~/js/api-client.js" asp-append-version="true"></script>
-    <script defer src="~/js/dp-table-renderer.js" asp-append-version="true"></script>
-    <script defer src="~/js/playback-engine.js" asp-append-version="true"></script>
-    <script defer src="~/js/ui-controller.js" asp-append-version="true"></script>
-    <script defer src="~/js/app.js" asp-append-version="true"></script>
+    <!-- AlgoVision Single Deferred JS Bundle (built from modular Vanilla JS sources) -->
+    <script defer src="~/js/algovision.min.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

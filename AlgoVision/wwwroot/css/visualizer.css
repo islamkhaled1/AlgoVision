@@ -744,6 +744,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-height: 40px;
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--text-secondary);
@@ -824,6 +825,7 @@
 /* Individual DP Table Cell */
 .dp-cell {
     position: relative;
+    contain: style;
     display: flex;
     flex-direction: column;
     align-items: center;

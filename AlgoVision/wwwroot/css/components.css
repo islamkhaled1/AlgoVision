@@ -10,10 +10,9 @@
     top: 0;
     z-index: 1000;
     background: var(--bg-navbar);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-subtle);
-    transition: background-color var(--transition-normal), border-color var(--transition-normal);
 }
 
 .av-navbar-inner {
@@ -28,6 +27,7 @@
     display: inline-flex;
     align-items: center;
     gap: 11px;
+    min-height: 42px;
     color: var(--text-primary);
     text-decoration: none;
     flex-shrink: 0;
@@ -113,7 +113,7 @@
     justify-content: center;
     gap: 7px;
     padding: 7px 14px;
-    min-height: 38px;
+    min-height: 40px;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-default);
     background: var(--bg-surface-elevated);
@@ -445,9 +445,10 @@
 
 .av-preview-footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 12px;
     font-size: 0.78rem;
     color: var(--text-secondary);
 }
@@ -475,16 +476,18 @@
     justify-content: center;
     gap: 8px;
     min-height: 44px;
-    padding: 0 20px;
+    max-width: 100%;
+    padding: 10px 18px;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
     font-family: var(--font-sans);
     font-size: 0.9rem;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.25;
+    text-align: center;
     cursor: pointer;
     text-decoration: none;
-    white-space: nowrap;
+    white-space: normal;
     transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
 }
 
@@ -541,9 +544,9 @@
 }
 
 .av-btn-sm {
-    min-height: 38px;
-    padding: 0 14px;
-    font-size: 0.83rem;
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 0.84rem;
 }
 
 /* Loading Spinner inside Run Button */
@@ -649,9 +652,10 @@
 
 .av-field-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 4px 8px;
 }
 
 .av-label {
@@ -809,6 +813,7 @@
 
 .preset-chip-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
@@ -1173,14 +1178,110 @@
     border: 1px solid var(--border-subtle);
 }
 
+.compare-formula-note {
+    background: var(--bg-code);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+}
+
+.compare-formula-note code {
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    white-space: normal;
+    word-break: break-word;
+    color: var(--code-inline-color);
+}
+
 .guide-featured-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-subtle);
+    gap: 14px 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+}
+
+.greedy-trap-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 280px;
+}
+
+.greedy-trap-prompt {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.greedy-trap-specs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.greedy-trap-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.greedy-trap-pill code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.greedy-trap-key {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.greedy-trap-pill.is-greedy-tag {
+    background: var(--accent-danger-soft);
+    border-color: var(--accent-danger-border);
+    color: var(--accent-danger-text);
+}
+
+.greedy-trap-pill.is-greedy-tag .greedy-trap-key {
+    color: var(--accent-danger-text);
+}
+
+.greedy-trap-pill.is-dp-tag {
+    background: var(--accent-success-soft);
+    border-color: var(--accent-success-border);
+    color: var(--accent-success-text);
+}
+
+.greedy-trap-pill.is-dp-tag .greedy-trap-key {
+    color: var(--accent-success-text);
+}
+
+.greedy-trap-cta {
+    flex-shrink: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -1250,8 +1351,7 @@
     margin-top: auto;
     border-top: 1px solid var(--border-subtle);
     background: var(--bg-surface);
-    padding: 28px 0;
-    transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    padding: 28px 0 max(28px, env(safe-area-inset-bottom));
 }
 
 .av-footer-inner {
@@ -1290,10 +1390,24 @@
 }
 
 .av-footer-credit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--text-primary);
     letter-spacing: -0.01em;
+}
+
+.av-footer-credit-link {
+    text-decoration: none;
+    border-bottom: 1px dashed transparent;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.av-footer-credit-link:hover {
+    color: var(--accent-secondary-text);
+    border-bottom-color: var(--accent-secondary-border);
 }
 
 .av-social-links {
@@ -1306,8 +1420,8 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    min-height: 36px;
-    padding: 0 13px;
+    min-height: 42px;
+    padding: 0 14px;
     border-radius: var(--radius-pill);
     background: var(--bg-surface-elevated);
     border: 1px solid var(--border-default);

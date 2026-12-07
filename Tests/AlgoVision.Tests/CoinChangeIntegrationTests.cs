@@ -128,12 +128,37 @@ public sealed class CoinChangeIntegrationTests : IClassFixture<WebApplicationFac
         string html = await response.Content.ReadAsStringAsync();
         Assert.Contains("__RequestVerificationToken", html);
         Assert.Contains("Developed by Islam Khaled", html);
-        Assert.Contains("href=\"https://github.com/islamkhaled1/AlgoVision\"", html);
-        Assert.DoesNotContain("href=\"https://github.com/islamkhaled1\"", html);
         Assert.DoesNotContain("Night Mode", html);
         Assert.DoesNotContain("theme-init.js", html);
         Assert.DoesNotContain("theme-manager.js", html);
         Assert.DoesNotContain("themeNightBtn", html);
+
+        // Verify mandatory GitHub link distinction:
+        // 1) Navbar GitHub button must point to the AlgoVision repository
+        Match headerMatch = Regex.Match(html, @"<header\b[^>]*>[\s\S]*?</header>", RegexOptions.IgnoreCase);
+        Assert.True(headerMatch.Success, "Expected <header> element in rendered HTML.");
+        string headerHtml = headerMatch.Value;
+        Match navRepoLink = Regex.Match(
+            headerHtml,
+            @"<a\b[^>]*class=""[^""]*av-nav-repo-link[^""]*""[^>]*>",
+            RegexOptions.IgnoreCase);
+        Assert.True(navRepoLink.Success, "Expected navbar GitHub repository link.");
+        Assert.Contains("href=\"https://github.com/islamkhaled1/AlgoVision\"", navRepoLink.Value);
+        Assert.Contains("target=\"_blank\"", navRepoLink.Value);
+        Assert.Contains("rel=\"noopener noreferrer\"", navRepoLink.Value);
+
+        // 2) Footer "Developed by Islam Khaled" attribution must point to the personal GitHub profile (never the repo)
+        Match footerMatch = Regex.Match(html, @"<footer\b[^>]*>[\s\S]*?</footer>", RegexOptions.IgnoreCase);
+        Assert.True(footerMatch.Success, "Expected <footer> element in rendered HTML.");
+        string footerHtml = footerMatch.Value;
+        Match creditLink = Regex.Match(
+            footerHtml,
+            @"<a\b[^>]*href=""https://github\.com/islamkhaled1""[^>]*>\s*Developed by Islam Khaled\s*</a>",
+            RegexOptions.IgnoreCase);
+        Assert.True(creditLink.Success, "Expected footer 'Developed by Islam Khaled' to link to https://github.com/islamkhaled1.");
+        Assert.Contains("target=\"_blank\"", creditLink.Value);
+        Assert.Contains("rel=\"noopener noreferrer\"", creditLink.Value);
+        Assert.DoesNotContain("https://github.com/islamkhaled1/AlgoVision", footerHtml);
 
         Match inputMatch = AntiforgeryInputTagRegex.Match(html);
         Assert.True(inputMatch.Success);

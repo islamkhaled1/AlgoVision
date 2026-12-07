@@ -24,26 +24,26 @@
 
             <div class="av-hero-actions">
                 <button type="button" id="launchVisualizerBtn" class="av-btn av-btn-primary">
-                    <i data-lucide="play-circle" aria-hidden="true"></i>
+                    <svg class="av-icon" aria-hidden="true"><use href="#av-icon-play-circle" /></svg>
                     <span>Launch Visualizer</span>
                 </button>
                 <a href="#algorithm-guide" class="av-btn av-btn-secondary">
-                    <i data-lucide="book-open" aria-hidden="true"></i>
+                    <svg class="av-icon" aria-hidden="true"><use href="#av-icon-book-open" /></svg>
                     <span>How DP Works</span>
                 </a>
             </div>
 
             <div class="av-hero-metrics" aria-label="Algorithm highlights">
                 <div class="av-hero-metric">
-                    <i data-lucide="cpu" aria-hidden="true"></i>
+                    <svg class="av-icon" aria-hidden="true"><use href="#av-icon-cpu" /></svg>
                     <span>Server-Verified <strong>Bottom-Up DP</strong></span>
                 </div>
                 <div class="av-hero-metric">
-                    <i data-lucide="layers" aria-hidden="true"></i>
+                    <svg class="av-icon" aria-hidden="true"><use href="#av-icon-layers" /></svg>
                     <span>Time <strong class="font-mono">O(n × A)</strong> · Space <strong class="font-mono">O(A)</strong></span>
                 </div>
                 <div class="av-hero-metric">
-                    <i data-lucide="sliders" aria-hidden="true"></i>
+                    <svg class="av-icon" aria-hidden="true"><use href="#av-icon-sliders" /></svg>
                     <span>Up to <strong>@Model.MaxAmount</strong> target &amp; <strong>@Model.MaxDenominations</strong> coins</span>
                 </div>
             </div>
@@ -109,7 +109,7 @@
 
         <div class="av-section-header">
             <span class="av-section-eyebrow">
-                <i data-lucide="terminal" aria-hidden="true"></i>
+                <svg class="av-icon" aria-hidden="true"><use href="#av-icon-terminal" /></svg>
                 Interactive Workspace
             </span>
             <h2 id="visualizer-heading" class="av-section-title">Coin Change Dynamic Programming Visualizer</h2>
@@ -123,7 +123,7 @@
             <div class="config-panel-header">
                 <div class="config-panel-title-wrap">
                     <div class="config-panel-icon" aria-hidden="true">
-                        <i data-lucide="sliders-horizontal"></i>
+                        <svg class="av-icon" aria-hidden="true"><use href="#av-icon-sliders-horizontal" /></svg>
                     </div>
                     <div>
                         <h3 class="config-panel-title">Problem Configuration</h3>
@@ -146,7 +146,7 @@
                             <span class="av-field-hint" id="targetAmountHint">Integer 0 – @Model.MaxAmount</span>
                         </div>
                         <div class="av-input-wrap">
-                            <i data-lucide="target" class="av-input-icon" aria-hidden="true"></i>
+                            <svg class="av-icon av-input-icon" aria-hidden="true"><use href="#av-icon-target" /></svg>
                             <input type="text"
                                    id="targetAmountInput"
                                    name="targetAmountInput"
@@ -167,7 +167,7 @@
                             <span class="av-field-hint" id="denominationsHint">Comma-separated positive integers</span>
                         </div>
                         <div class="av-input-wrap">
-                            <i data-lucide="coins" class="av-input-icon" aria-hidden="true"></i>
+                            <svg class="av-icon av-input-icon" aria-hidden="true"><use href="#av-icon-coins" /></svg>
                             <input type="text"
                                    id="denominationsInput"
                                    name="denominationsInput"
@@ -184,11 +184,11 @@
                     <div class="config-form-actions">
                         <button type="submit" id="runAlgorithmBtn" class="av-btn av-btn-primary">
                             <span id="runBtnSpinner" class="av-spinner" hidden aria-hidden="true"></span>
-                            <span id="runBtnIcon" class="icon-slot" aria-hidden="true"><i data-lucide="play"></i></span>
+                            <span id="runBtnIcon" class="icon-slot" aria-hidden="true"><svg class="av-icon" aria-hidden="true"><use href="#av-icon-play" /></svg></span>
                             <span id="runBtnText">Run Algorithm</span>
                         </button>
                         <button type="button" id="resetBtn" class="av-btn av-btn-secondary" title="Reset inputs and clear visualizer state">
-                            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                            <svg class="av-icon" aria-hidden="true"><use href="#av-icon-rotate-ccw" /></svg>
                             <span>Reset</span>
                         </button>
                     </div>
@@ -201,7 +201,7 @@
                 <div class="presets-section">
                     <div class="presets-label-row">
                         <span class="presets-label">
-                            <i data-lucide="zap" aria-hidden="true"></i>
+                            <svg class="av-icon" aria-hidden="true"><use href="#av-icon-zap" /></svg>
                             Quick Example Presets
                         </span>
                     </div>
@@ -228,7 +228,7 @@
 
             <!-- Validation / Execution Error Alert Banner -->
             <div id="errorBanner" class="av-alert av-alert-danger" role="alert" hidden>
-                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                <svg class="av-icon" aria-hidden="true"><use href="#av-icon-alert-circle" /></svg>
                 <div class="av-alert-content">
                     <strong id="errorBannerTitle" class="av-alert-title"></strong>
                     <div id="errorBannerMessage"></div>
@@ -238,7 +238,7 @@
 
             <!-- Automatic Duplicate Coin Removal Notice -->
             <div id="dedupNotice" class="av-alert av-alert-info" role="status" hidden>
-                <i data-lucide="info" aria-hidden="true"></i>
+                <svg class="av-icon" aria-hidden="true"><use href="#av-icon-info" /></svg>
                 <div class="av-alert-content">
                     <strong class="av-alert-title">Denominations Normalized</strong>
                     <div id="dedupNoticeText"></div>
@@ -249,34 +249,34 @@
         <!-- Clean Empty Ready State (Before First Run / After Reset) -->
         <div id="emptyStatePanel" class="av-panel empty-state-panel">
             <div class="empty-state-icon" aria-hidden="true">
-                <i data-lucide="sparkles"></i>
+                <svg class="av-icon" aria-hidden="true"><use href="#av-icon-sparkles" /></svg>
             </div>
             <h3 class="empty-state-title">Ready to Visualize Dynamic Programming</h3>
             <p class="empty-state-desc">
                 Click <strong>Run Algorithm</strong> above or choose any quick preset to compute the minimum coin combination and explore the synchronized DP table step by step.
             </p>
             <button type="button" id="emptyQuickRunBtn" class="av-btn av-btn-primary av-btn-sm">
-                <i data-lucide="play" aria-hidden="true"></i>
+                <svg class="av-icon" aria-hidden="true"><use href="#av-icon-play" /></svg>
                 <span>Run Default Example (@Model.DefaultTargetAmount | @Model.DefaultDenominations)</span>
             </button>
             <div class="empty-state-features">
                 <div class="empty-feature-card">
                     <span class="empty-feature-card-title">
-                        <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+                        <svg class="av-icon" aria-hidden="true"><use href="#av-icon-bar-chart-3" /></svg>
                         Results Dashboard
                     </span>
                     <p>Instant optimal coin count, exact coins selected, backtracking path, and complexity metrics.</p>
                 </div>
                 <div class="empty-feature-card">
                     <span class="empty-feature-card-title">
-                        <i data-lucide="grid" aria-hidden="true"></i>
+                        <svg class="av-icon" aria-hidden="true"><use href="#av-icon-grid" /></svg>
                         Synchronized DP Table
                     </span>
                     <p>Inspect every subproblem cell from dp[0] to dp[A] with predecessor and update highlights.</p>
                 </div>
                 <div class="empty-feature-card">
                     <span class="empty-feature-card-title">
-                        <i data-lucide="fast-forward" aria-hidden="true"></i>
+                        <svg class="av-icon" aria-hidden="true"><use href="#av-icon-fast-forward" /></svg>
                         Interactive Replay
                     </span>
                     <p>Play, pause, step backward or forward, scrub across transitions, and control playback speed.</p>
@@ -292,7 +292,7 @@
                 <article id="kpiMinCoinsCard" class="av-panel kpi-card kpi-tone-primary">
                     <div class="kpi-head">
                         <span class="kpi-label">Minimum Coins</span>
-                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="hash"></i></span>
+                        <span class="kpi-icon" aria-hidden="true"><svg class="av-icon" aria-hidden="true"><use href="#av-icon-hash" /></svg></span>
                     </div>
                     <div id="kpiMinCoins" class="kpi-value tabular-nums">—</div>
                     <p id="kpiMinCoinsSub" class="kpi-sub"></p>
@@ -301,7 +301,7 @@
                 <article class="av-panel kpi-card kpi-tone-primary">
                     <div class="kpi-head">
                         <span class="kpi-label">Selected Coins</span>
-                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="coins"></i></span>
+                        <span class="kpi-icon" aria-hidden="true"><svg class="av-icon" aria-hidden="true"><use href="#av-icon-coins" /></svg></span>
                     </div>
                     <div id="kpiSelectedCoins" class="coin-chips-wrap" aria-label="Optimal coins selected"></div>
                     <p id="kpiSelectedCoinsSub" class="kpi-sub font-mono"></p>
@@ -310,7 +310,7 @@
                 <article class="av-panel kpi-card kpi-tone-info">
                     <div class="kpi-head">
                         <span class="kpi-label">Target Amount &amp; Coins</span>
-                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="target"></i></span>
+                        <span class="kpi-icon" aria-hidden="true"><svg class="av-icon" aria-hidden="true"><use href="#av-icon-target" /></svg></span>
                     </div>
                     <div id="kpiTargetAmount" class="kpi-value tabular-nums">—</div>
                     <div id="kpiDenominationsChips" class="coin-chips-wrap" aria-label="Normalized denominations"></div>
@@ -319,13 +319,13 @@
                 <article id="kpiStatusCard" class="av-panel kpi-card">
                     <div class="kpi-head">
                         <span class="kpi-label">Algorithm Status</span>
-                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="activity"></i></span>
+                        <span class="kpi-icon" aria-hidden="true"><svg class="av-icon" aria-hidden="true"><use href="#av-icon-activity" /></svg></span>
                     </div>
                     <div>
                         <span id="kpiStatusBadge" class="status-badge">
-                            <span id="kpiStatusIconOptimal" class="icon-slot" aria-hidden="true" hidden><i data-lucide="check-circle-2"></i></span>
-                            <span id="kpiStatusIconZero" class="icon-slot" aria-hidden="true" hidden><i data-lucide="circle-dot"></i></span>
-                            <span id="kpiStatusIconNoSol" class="icon-slot" aria-hidden="true" hidden><i data-lucide="x-circle"></i></span>
+                            <span id="kpiStatusIconOptimal" class="icon-slot" aria-hidden="true" hidden><svg class="av-icon" aria-hidden="true"><use href="#av-icon-check-circle-2" /></svg></span>
+                            <span id="kpiStatusIconZero" class="icon-slot" aria-hidden="true" hidden><svg class="av-icon" aria-hidden="true"><use href="#av-icon-circle-dot" /></svg></span>
+                            <span id="kpiStatusIconNoSol" class="icon-slot" aria-hidden="true" hidden><svg class="av-icon" aria-hidden="true"><use href="#av-icon-x-circle" /></svg></span>
                             <span id="kpiStatusText">—</span>
                         </span>
                     </div>
@@ -335,7 +335,7 @@
                 <article class="av-panel kpi-card kpi-tone-info">
                     <div class="kpi-head">
                         <span class="kpi-label">Time Complexity</span>
-                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="clock"></i></span>
+                        <span class="kpi-icon" aria-hidden="true"><svg class="av-icon" aria-hidden="true"><use href="#av-icon-clock" /></svg></span>
                     </div>
                     <div id="kpiTimeComplexity" class="kpi-value is-mono">O(n × A)</div>
                     <p id="kpiTimeComplexitySub" class="kpi-sub font-mono"></p>
@@ -344,7 +344,7 @@
                 <article class="av-panel kpi-card kpi-tone-info">
                     <div class="kpi-head">
                         <span class="kpi-label">Space Complexity</span>
-                        <span class="kpi-icon" aria-hidden="true"><i data-lucide="database"></i></span>
+                        <span class="kpi-icon" aria-hidden="true"><svg class="av-icon" aria-hidden="true"><use href="#av-icon-database" /></svg></span>
                     </div>
                     <div id="kpiSpaceComplexity" class="kpi-value is-mono">O(A)</div>
                     <p id="kpiRuntimeSub" class="kpi-sub"></p>
@@ -355,7 +355,7 @@
             <div id="reconstructionPanel" class="av-panel reconstruction-panel" hidden>
                 <div class="reconstruction-header">
                     <h3 class="reconstruction-title">
-                        <i data-lucide="git-branch" aria-hidden="true"></i>
+                        <svg class="av-icon" aria-hidden="true"><use href="#av-icon-git-branch" /></svg>
                         <span>Optimal Solution Reconstruction Path</span>
                     </h3>
                     <span id="reconstructionMeta" class="reconstruction-meta"></span>
@@ -375,27 +375,27 @@
                 <div class="playback-controls-row">
                     <div class="playback-btn-group" role="group" aria-label="Step playback controls">
                         <button type="button" id="playBtn" class="ctrl-btn is-play" title="Play step-by-step animation">
-                            <i data-lucide="play" aria-hidden="true"></i>
+                            <svg class="av-icon" aria-hidden="true"><use href="#av-icon-play" /></svg>
                             <span>Play</span>
                         </button>
                         <button type="button" id="pauseBtn" class="ctrl-btn is-pause" disabled title="Pause animation">
-                            <i data-lucide="pause" aria-hidden="true"></i>
+                            <svg class="av-icon" aria-hidden="true"><use href="#av-icon-pause" /></svg>
                             <span>Pause</span>
                         </button>
                         <button type="button" id="prevStepBtn" class="ctrl-btn" disabled title="Step backward (Left Arrow)">
-                            <i data-lucide="skip-back" aria-hidden="true"></i>
+                            <svg class="av-icon" aria-hidden="true"><use href="#av-icon-skip-back" /></svg>
                             <span>Previous</span>
                         </button>
                         <button type="button" id="nextStepBtn" class="ctrl-btn" disabled title="Step forward (Right Arrow)">
-                            <i data-lucide="skip-forward" aria-hidden="true"></i>
+                            <svg class="av-icon" aria-hidden="true"><use href="#av-icon-skip-forward" /></svg>
                             <span>Next</span>
                         </button>
                         <button type="button" id="restartBtn" class="ctrl-btn" disabled title="Restart at Step 0 (Initial DP state)">
-                            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                            <svg class="av-icon" aria-hidden="true"><use href="#av-icon-refresh-cw" /></svg>
                             <span>Restart</span>
                         </button>
                         <button type="button" id="skipEndBtn" class="ctrl-btn" disabled title="Jump to final completed DP table">
-                            <i data-lucide="chevrons-right" aria-hidden="true"></i>
+                            <svg class="av-icon" aria-hidden="true"><use href="#av-icon-chevrons-right" /></svg>
                             <span>Final</span>
                         </button>
                     </div>
@@ -436,11 +436,11 @@
                         <code id="inspectorFormula" class="inspector-formula">dp[0] = 0</code>
                     </div>
                     <span id="inspectorDecisionBadge" class="decision-badge is-initial">
-                        <span id="decisionIconImproved" class="icon-slot" aria-hidden="true" hidden><i data-lucide="trending-down"></i></span>
-                        <span id="decisionIconTie" class="icon-slot" aria-hidden="true" hidden><i data-lucide="equal"></i></span>
-                        <span id="decisionIconNotBetter" class="icon-slot" aria-hidden="true" hidden><i data-lucide="minus-circle"></i></span>
-                        <span id="decisionIconUnreachable" class="icon-slot" aria-hidden="true" hidden><i data-lucide="ban"></i></span>
-                        <span id="decisionIconInitial" class="icon-slot" aria-hidden="true"><i data-lucide="flag"></i></span>
+                        <span id="decisionIconImproved" class="icon-slot" aria-hidden="true" hidden><svg class="av-icon" aria-hidden="true"><use href="#av-icon-trending-down" /></svg></span>
+                        <span id="decisionIconTie" class="icon-slot" aria-hidden="true" hidden><svg class="av-icon" aria-hidden="true"><use href="#av-icon-equal" /></svg></span>
+                        <span id="decisionIconNotBetter" class="icon-slot" aria-hidden="true" hidden><svg class="av-icon" aria-hidden="true"><use href="#av-icon-minus-circle" /></svg></span>
+                        <span id="decisionIconUnreachable" class="icon-slot" aria-hidden="true" hidden><svg class="av-icon" aria-hidden="true"><use href="#av-icon-ban" /></svg></span>
+                        <span id="decisionIconInitial" class="icon-slot" aria-hidden="true"><svg class="av-icon" aria-hidden="true"><use href="#av-icon-flag" /></svg></span>
                         <span id="inspectorDecisionText">Initial State</span>
                     </span>
                 </div>
@@ -473,7 +473,7 @@
                 </div>
 
                 <div id="inspectorExplanationWrap" class="inspector-explanation" aria-live="polite">
-                    <i data-lucide="message-square-code" aria-hidden="true"></i>
+                    <svg class="av-icon" aria-hidden="true"><use href="#av-icon-message-square-code" /></svg>
                     <span id="inspectorExplanation"></span>
                 </div>
             </section>
@@ -526,7 +526,7 @@
     <div class="av-container">
         <div class="av-section-header">
             <span class="av-section-eyebrow">
-                <i data-lucide="graduation-cap" aria-hidden="true"></i>
+                <svg class="av-icon" aria-hidden="true"><use href="#av-icon-graduation-cap" /></svg>
                 Algorithm Guide
             </span>
             <h2 id="guide-heading" class="av-section-title">How Bottom-Up Coin Change Works</h2>
@@ -663,16 +663,27 @@
                         </div>
                         <div class="compare-equation">3 + 3 = 6</div>
                         <p>
-                            Evaluates all feasible choices: <code class="font-mono">dp[6] = min(dp[5]+1, dp[3]+1, dp[2]+1) = min(3, 2, 3) = 2</code>—discovering the true optimum of <strong>2 coins</strong>.
+                            Evaluates every feasible predecessor to discover the true optimum of <strong>2 coins</strong>:
                         </p>
+                        <div class="compare-formula-note">
+                            <code>dp[6] = min(dp[5]+1, dp[3]+1, dp[2]+1) = min(3, 2, 3) = 2</code>
+                        </div>
                     </div>
                 </div>
 
-                <div class="guide-featured-footer">
-                    <span class="kpi-sub">Want to watch DP beat Greedy transition by transition?</span>
-                    <button type="button" class="av-btn av-btn-primary av-btn-sm" data-preset-load="greedy-failure">
-                        <i data-lucide="zap" aria-hidden="true"></i>
-                        <span>Load Greedy Trap (6 | 1, 3, 4) into Visualizer</span>
+                <div class="guide-featured-footer greedy-trap-bar" role="region" aria-label="Greedy Trap scenario summary and loader">
+                    <div class="greedy-trap-info">
+                        <span class="greedy-trap-prompt">Watch DP beat Greedy transition by transition:</span>
+                        <div class="greedy-trap-specs" aria-label="Greedy Trap scenario parameters">
+                            <span class="greedy-trap-pill"><span class="greedy-trap-key">Target</span> <code class="font-mono">6</code></span>
+                            <span class="greedy-trap-pill"><span class="greedy-trap-key">Coins</span> <code class="font-mono">1, 3, 4</code></span>
+                            <span class="greedy-trap-pill is-greedy-tag"><span class="greedy-trap-key">Greedy</span> 3 coins</span>
+                            <span class="greedy-trap-pill is-dp-tag"><span class="greedy-trap-key">DP</span> 2 coins</span>
+                        </div>
+                    </div>
+                    <button type="button" class="av-btn av-btn-primary greedy-trap-cta" data-preset-load="greedy-failure">
+                        <svg class="av-icon" aria-hidden="true"><use href="#av-icon-zap" /></svg>
+                        <span>Load Greedy Trap into Visualizer</span>
                     </button>
                 </div>
             </article>

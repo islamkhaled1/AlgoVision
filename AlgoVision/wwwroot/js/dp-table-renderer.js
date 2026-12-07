@@ -21,6 +21,22 @@
         var highlightedCurrentIdx = -1;
         var highlightedPredIdx = -1;
         var inspectedCellIdx = -1;
+        var scrollRafId = null;
+        var pendingScrollTarget = null;
+
+        // Single delegated click listener instead of binding up to 501 individual closures
+        if (trackElement) {
+            trackElement.addEventListener('click', function (event) {
+                var cell = event.target && event.target.closest ? event.target.closest('.dp-cell') : null;
+                if (!cell) {
+                    return;
+                }
+                var idx = Number(cell.getAttribute('data-dp-index'));
+                if (Number.isInteger(idx) && idx >= 0 && idx < cellRefs.length) {
+                    selectInspectedCell(idx);
+                }
+            });
+        }
 
         function prefersReducedMotion() {
             return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -191,7 +207,7 @@
             }
         }
 
-        function scrollToCell(index, instant) {
+        function performScroll(index, instant) {
             if (!scrollContainer || !autoScrollCheckbox || !autoScrollCheckbox.checked) {
                 return;
             }
@@ -202,17 +218,39 @@
 
             var cellEl = ref.root;
             var containerWidth = scrollContainer.clientWidth;
-            if (scrollContainer.scrollWidth <= containerWidth) {
+            var maxScroll = scrollContainer.scrollWidth - containerWidth;
+            if (maxScroll <= 0) {
                 return;
             }
 
             var targetScrollLeft = cellEl.offsetLeft - (containerWidth / 2) + (cellEl.offsetWidth / 2);
-            var clamped = Math.max(0, Math.min(targetScrollLeft, scrollContainer.scrollWidth - containerWidth));
+            var clamped = Math.max(0, Math.min(targetScrollLeft, maxScroll));
+            if (Math.abs(scrollContainer.scrollLeft - clamped) < 4) {
+                return;
+            }
             var useInstant = Boolean(instant || prefersReducedMotion());
 
             scrollContainer.scrollTo({
                 left: clamped,
                 behavior: useInstant ? 'auto' : 'smooth'
+            });
+        }
+
+        function scrollToCell(index, instant) {
+            if (!scrollContainer || !autoScrollCheckbox || !autoScrollCheckbox.checked) {
+                return;
+            }
+            pendingScrollTarget = { index: index, instant: instant };
+            if (scrollRafId !== null) {
+                return;
+            }
+            scrollRafId = window.requestAnimationFrame(function () {
+                scrollRafId = null;
+                var target = pendingScrollTarget;
+                pendingScrollTarget = null;
+                if (target) {
+                    performScroll(target.index, target.instant);
+                }
             });
         }
 
@@ -337,12 +375,6 @@
                 btn.appendChild(val);
                 btn.appendChild(coin);
 
-                (function (cellIndex) {
-                    btn.addEventListener('click', function () {
-                        selectInspectedCell(cellIndex);
-                    });
-                })(i);
-
                 cellRefs.push({
                     root: btn,
                     tagEl: tag,
@@ -417,6 +449,11 @@
         }
 
         function clear() {
+            if (scrollRafId !== null) {
+                window.cancelAnimationFrame(scrollRafId);
+                scrollRafId = null;
+            }
+            pendingScrollTarget = null;
             currentResult = null;
             cellRefs = [];
             checkpoints = [];

@@ -1,12 +1,6 @@
 (function (global) {
     'use strict';
 
-    function initIcons() {
-        if (global.lucide && typeof global.lucide.createIcons === 'function') {
-            global.lucide.createIcons();
-        }
-    }
-
     function queryDom() {
         return {
             // Navigation
@@ -119,7 +113,6 @@
             return;
         }
 
-        initIcons();
         var dom = queryDom();
         var ui = AV.createUiController(dom);
         ui.initMobileDrawer();
